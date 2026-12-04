@@ -37,6 +37,18 @@ jobs:
       - uses: juv-dev/workflows-frontend/.github/actions/load-values@main
         id: values
 
+  unit-test:
+    name: unit-test
+    needs: load-values
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: juv-dev/workflows-frontend/.github/actions/unit-test@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
   validate-tag:
     name: validate-tag
     needs: load-values
