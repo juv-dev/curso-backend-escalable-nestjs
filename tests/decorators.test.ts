@@ -13,6 +13,7 @@ describe('class decorator', () => {
   it('should replace the decorated class behaviour when screaming', async () => {
     const { Pokemon } = await import('../typscript-intro/src/bases/05-decorators')
 
+    vi.mocked(console.log).mockClear()
     new Pokemon(1, 'Bulbasaur').scream()
 
     expect(console.log).toHaveBeenCalledWith('NO QUIERO!!')
@@ -21,6 +22,7 @@ describe('class decorator', () => {
   it('should replace the decorated class behaviour when speaking', async () => {
     const { Pokemon } = await import('../typscript-intro/src/bases/05-decorators')
 
+    vi.mocked(console.log).mockClear()
     new Pokemon(1, 'Bulbasaur').speak()
 
     expect(console.log).toHaveBeenCalledWith('NO QUIERO HABLAR!!')
@@ -56,6 +58,7 @@ describe('method decorator', () => {
   it('should warn with the deprecation reason when a decorated method is called', async () => {
     const { Pokemon } = await import('../typscript-intro/src/bases/06-decorators2')
 
+    vi.mocked(console.warn).mockClear()
     new Pokemon(4, 'Charmander').speak()
 
     expect(console.warn).toHaveBeenCalledWith('Method speak is deprecated with reason: Most use speak2 method instead')
