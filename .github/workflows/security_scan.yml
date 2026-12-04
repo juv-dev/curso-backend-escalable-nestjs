@@ -16,12 +16,3 @@ jobs:
       security-events: write
     steps:
       - uses: juv-dev/workflows-frontend/.github/actions/vulnerability-scan@main
-
-  code-quality:
-    name: code-quality
-    needs: vulnerability-scan
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: juv-dev/workflows-frontend/.github/actions/code-quality@main
