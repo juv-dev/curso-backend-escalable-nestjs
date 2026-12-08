@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const axiosMock = vi.hoisted(() => ({ get: vi.fn() }))
+import axiosMock from '../__mocks__/axios'
 
-vi.mock('axios', () => ({ default: axiosMock }))
+vi.mock('axios', async () => await import('../__mocks__/axios'))
 
-const { PokeApiAdapter, PokeApiFetchAdapter } = await import('../typscript-intro/src/api/pokeApi.adapter')
+const { PokeApiAdapter, PokeApiFetchAdapter } = await import('../../typscript-intro/src/api/pokeApi.adapter')
 
 describe('PokeApiFetchAdapter', () => {
   beforeEach(() => {

@@ -11,7 +11,7 @@ describe('class decorator', () => {
   })
 
   it('should replace the decorated class behaviour when screaming', async () => {
-    const { Pokemon } = await import('../typscript-intro/src/bases/05-decorators')
+    const { Pokemon } = await import('../../typscript-intro/src/bases/05-decorators')
 
     vi.mocked(console.log).mockClear()
     new Pokemon(1, 'Bulbasaur').scream()
@@ -20,7 +20,7 @@ describe('class decorator', () => {
   })
 
   it('should replace the decorated class behaviour when speaking', async () => {
-    const { Pokemon } = await import('../typscript-intro/src/bases/05-decorators')
+    const { Pokemon } = await import('../../typscript-intro/src/bases/05-decorators')
 
     vi.mocked(console.log).mockClear()
     new Pokemon(1, 'Bulbasaur').speak()
@@ -29,7 +29,7 @@ describe('class decorator', () => {
   })
 
   it('should keep the constructor arguments on the replacement class', async () => {
-    const { Pokemon } = await import('../typscript-intro/src/bases/05-decorators')
+    const { Pokemon } = await import('../../typscript-intro/src/bases/05-decorators')
 
     const pokemon = new Pokemon(1, 'Bulbasaur')
 
@@ -38,7 +38,7 @@ describe('class decorator', () => {
   })
 
   it('should expose the exported instance already created', async () => {
-    const { charmander } = await import('../typscript-intro/src/bases/05-decorators')
+    const { charmander } = await import('../../typscript-intro/src/bases/05-decorators')
 
     expect(charmander.name).toBe('Charmander')
   })
@@ -56,7 +56,7 @@ describe('method decorator', () => {
   })
 
   it('should warn with the deprecation reason when a decorated method is called', async () => {
-    const { Pokemon } = await import('../typscript-intro/src/bases/06-decorators2')
+    const { Pokemon } = await import('../../typscript-intro/src/bases/06-decorators2')
 
     vi.mocked(console.warn).mockClear()
     new Pokemon(4, 'Charmander').speak()
@@ -65,7 +65,7 @@ describe('method decorator', () => {
   })
 
   it('should still run the original method after the warning', async () => {
-    const { Pokemon } = await import('../typscript-intro/src/bases/06-decorators2')
+    const { Pokemon } = await import('../../typscript-intro/src/bases/06-decorators2')
 
     new Pokemon(4, 'Charmander').speak2()
 
@@ -73,7 +73,7 @@ describe('method decorator', () => {
   })
 
   it('should use a different reason for each decorated method', async () => {
-    const { Pokemon } = await import('../typscript-intro/src/bases/06-decorators2')
+    const { Pokemon } = await import('../../typscript-intro/src/bases/06-decorators2')
 
     new Pokemon(4, 'Charmander').speak2()
 
@@ -81,7 +81,7 @@ describe('method decorator', () => {
   })
 
   it('should not warn when calling a method that is not decorated', async () => {
-    const { Pokemon } = await import('../typscript-intro/src/bases/06-decorators2')
+    const { Pokemon } = await import('../../typscript-intro/src/bases/06-decorators2')
     vi.mocked(console.warn).mockClear()
 
     new Pokemon(4, 'Charmander').scream()

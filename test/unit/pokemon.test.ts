@@ -7,8 +7,8 @@ vi.mock('axios', () => ({ default: axiosMock }))
 const moves = [{ move: { name: 'scratch', url: 'https://pokeapi.co/api/v2/move/10/' }, version_group_details: [] }]
 
 describe.each([
-  { name: 'classes', load: () => import('../typscript-intro/src/bases/03-classes') },
-  { name: 'injection', load: () => import('../typscript-intro/src/bases/04-injection') },
+  { name: 'classes', load: () => import('../../typscript-intro/src/bases/03-classes') },
+  { name: 'injection', load: () => import('../../typscript-intro/src/bases/04-injection') },
 ])('$name Pokemon', ({ load }) => {
   beforeEach(() => {
     vi.resetModules()
@@ -79,7 +79,7 @@ describe('injection Pokemon with a custom adapter', () => {
   })
 
   it('should delegate the request to the injected adapter', async () => {
-    const { Pokemon } = await import('../typscript-intro/src/bases/04-injection')
+    const { Pokemon } = await import('../../typscript-intro/src/bases/04-injection')
     const http = { get: vi.fn().mockResolvedValue({ moves }) }
 
     const result = await new Pokemon(25, 'Pikachu', http).getMoves()
@@ -89,7 +89,7 @@ describe('injection Pokemon with a custom adapter', () => {
   })
 
   it('should not touch axios when another adapter is injected', async () => {
-    const { Pokemon } = await import('../typscript-intro/src/bases/04-injection')
+    const { Pokemon } = await import('../../typscript-intro/src/bases/04-injection')
     axiosMock.get.mockClear()
     const http = { get: vi.fn().mockResolvedValue({ moves: [] }) }
 
@@ -99,7 +99,7 @@ describe('injection Pokemon with a custom adapter', () => {
   })
 
   it('should propagate an adapter failure', async () => {
-    const { Pokemon } = await import('../typscript-intro/src/bases/04-injection')
+    const { Pokemon } = await import('../../typscript-intro/src/bases/04-injection')
     const http = { get: vi.fn().mockRejectedValue(new Error('offline')) }
 
     await expect(new Pokemon(25, 'Pikachu', http).getMoves()).rejects.toThrow('offline')
