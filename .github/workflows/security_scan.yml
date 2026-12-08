@@ -6,13 +6,12 @@ on:
   schedule:
     - cron: '0 0 * * 0'
 
+permissions:
+  contents: read
+
 jobs:
-  vulnerability-scan:
-    name: vulnerability-scan
-    runs-on: ubuntu-latest
+  security:
+    name: Security
     permissions:
       contents: read
-      actions: read
-      security-events: write
-    steps:
-      - uses: juv-dev/workflows-frontend/.github/actions/vulnerability-scan@main
+    uses: juv-dev/workflows/.github/workflows/security-scan.yml@v1
