@@ -11,13 +11,13 @@ describe('types base', () => {
   })
 
   it('should reassign the name before building the template', async () => {
-    const { name } = await import('../typscript-intro/src/bases/01-types')
+    const { name } = await import('../../typscript-intro/src/bases/01-types')
 
     expect(name).toBe('Melissa')
   })
 
   it('should interpolate values and expressions in the template', async () => {
-    const { templateString } = await import('../typscript-intro/src/bases/01-types')
+    const { templateString } = await import('../../typscript-intro/src/bases/01-types')
 
     expect(templateString).toContain('inyectar valores Melissa')
     expect(templateString).toContain('expresiones 2')
@@ -26,7 +26,7 @@ describe('types base', () => {
   })
 
   it('should print the template once on load', async () => {
-    const { templateString } = await import('../typscript-intro/src/bases/01-types')
+    const { templateString } = await import('../../typscript-intro/src/bases/01-types')
 
     expect(console.log).toHaveBeenCalledWith(templateString)
   })
@@ -43,19 +43,19 @@ describe('objects base', () => {
   })
 
   it('should expose the pokemon ids', async () => {
-    const { pokemonIds } = await import('../typscript-intro/src/bases/02-objects')
+    const { pokemonIds } = await import('../../typscript-intro/src/bases/02-objects')
 
     expect(pokemonIds).toEqual([1, 20, 30, 34, 66])
   })
 
   it('should list charmander before bulbasaur', async () => {
-    const { pokemons, charmander, bulbasaur } = await import('../typscript-intro/src/bases/02-objects')
+    const { pokemons, charmander, bulbasaur } = await import('../../typscript-intro/src/bases/02-objects')
 
     expect(pokemons).toEqual([charmander, bulbasaur])
   })
 
   it('should print the list once on load', async () => {
-    const { pokemons } = await import('../typscript-intro/src/bases/02-objects')
+    const { pokemons } = await import('../../typscript-intro/src/bases/02-objects')
 
     expect(console.log).toHaveBeenCalledWith(pokemons)
   })
@@ -74,13 +74,13 @@ describe('entry point', () => {
   })
 
   it('should render the greeting with the pokemon name and id', async () => {
-    await import('../typscript-intro/src/main')
+    await import('../../typscript-intro/src/main')
 
     expect(document.querySelector('#app h1')?.textContent).toBe('Hello Charmander 4!')
   })
 
   it('should render the documentation link', async () => {
-    await import('../typscript-intro/src/main')
+    await import('../../typscript-intro/src/main')
 
     expect(document.querySelector('#app a')?.getAttribute('href')).toBe('https://vitejs.dev/guide/features.html')
   })

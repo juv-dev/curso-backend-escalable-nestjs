@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["typscript-intro/src/main.ts"],
+  "project": ["typscript-intro/src/**/*.ts", "scripts/**/*.js"],
+  "ignore": ["typscript-intro/src/vite-env.d.ts"],
+  "ignoreExportsUsedInFile": true,
+  "rules": {
+    "exports": "warn",
+    "types": "warn",
+    "files": "warn"
+  }
+}
